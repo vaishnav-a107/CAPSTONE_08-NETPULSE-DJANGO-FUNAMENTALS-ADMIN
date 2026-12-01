@@ -1,0 +1,58 @@
+{% extends 'devices/base.html' %}
+{% load static %}
+
+{% block title %}Devices{% endblock %}
+{% block breadcrumb %}Devices{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">INVENTORY</p><h1>Devices</h1><p class="page-description">Your network devices, all in one place.</p></div>
+</div>
+
+<section class="data-section inventory-section" aria-labelledby="inventory-heading">
+    <div class="section-heading inventory-heading"><div><p class="eyebrow">DEVICE DIRECTORY</p><h2 id="inventory-heading">Device inventory</h2></div></div>
+    <form class="filters" method="get" action="{% url 'devices:device_list' %}">
+        <div class="filter-field search-field">
+            <label for="device-search">Search</label>
+            <div class="search-input"><img src="{% static 'admin/img/search.svg' %}" alt=""><input id="device-search" type="search" name="q" value="{{ filters.q }}" placeholder="Name, ID, IP or location"></div>
+        </div>
+        <div class="filter-field">
+            <label for="device-type">Device type</label>
+            <select id="device-type" name="device_type">
+                <option value="">All types</option>
+                {% for value, label in type_choices %}<option value="{{ value }}" {% if filters.device_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="device-status">Status</label>
+            <select id="device-status" name="status">
+                <option value="">All statuses</option>
+                {% for value, label in status_choices %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="filter-actions"><button class="button button-primary" type="submit">Apply filters</button><a class="button button-secondary" href="{% url 'devices:device_list' %}">Clear</a></div>
+    </form>
+    {% if devices %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Device ID</th><th>Device name</th><th>Type</th><th>IP address</th><th>Status</th><th>Location</th><th>Created</th></tr></thead>
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td class="mono device-id-cell">{{ device.device_id }}</td>
+                    <td><span class="device-name">{{ device.device_name }}</span></td>
+                    <td>{{ device.device_type }}</td>
+                    <td class="mono">{{ device.ip_address }}</td>
+                    <td><span class="status status--{{ device.status|lower }}"><span class="status-dot"></span>{{ device.status }}</span></td>
+                    <td>{{ device.location }}</td>
+                    <td class="date-cell">{{ device.created_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><span class="empty-icon" aria-hidden="true">&#9638;</span><h3>No devices found</h3>{% if has_filters %}<p>No devices match these filters.</p>{% else %}<p>Your inventory is empty.</p>{% endif %}</div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Overview{% endblock %} | NetPulse</title>
+    <link rel="stylesheet" href="{% static 'devices/css/styles.css' %}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="{% url 'devices:dashboard' %}" aria-label="NetPulse overview">
+                <span class="brand-mark" aria-hidden="true">N<span>.</span></span>
+                <span class="brand-name">NetPulse<span class="brand-subtitle">NETWORK MANAGEMENT</span></span>
+            </a>
+            <div class="sidebar-group">
+                <p class="sidebar-label">WORKSPACE</p>
+                <nav class="navigation" aria-label="Workspace">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'devices:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
+                        <span class="nav-icon" aria-hidden="true">&#9638;</span> Overview
+                    </a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'device_list' %}is-active{% endif %}" href="{% url 'devices:device_list' %}" {% if request.resolver_match.url_name == 'device_list' %}aria-current="page"{% endif %}>
+                        <span class="nav-icon" aria-hidden="true">&#9776;</span> Devices
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-bottom">
+                <p class="sidebar-label">MANAGE</p>
+                <a class="nav-link" href="{% url 'admin:index' %}"><span class="nav-icon" aria-hidden="true">&#9881;</span> Django admin <span class="nav-external" aria-hidden="true">&#8599;</span></a>
+                <div class="workspace-note"><span class="workspace-dot"></span><span>Local workspace<small>SQLite database</small></span></div>
+            </div>
+        </aside>
+        <div class="workspace">
+            <header class="topbar">
+                <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong>{% block breadcrumb %}Overview{% endblock %}</strong></div>
+                <a class="button button-primary" href="{% url 'admin:devices_device_add' %}"><img class="button-icon" src="{% static 'admin/img/icon-addlink.svg' %}" alt=""> Add device</a>
+            </header>
+            <main class="page-content" id="main-content">
+                {% block content %}{% endblock %}
+            </main>
+            <footer class="page-footer"><span>NetPulse <span class="footer-divider">/</span> Network management</span><span>LOCAL WORKSPACE</span></footer>
+        </div>
+    </div>
+</body>
+</html>

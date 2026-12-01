@@ -1,0 +1,26 @@
+First seed run:
+Created: 15; existing: 0; current total: 15
+
+Second seed run:
+Created: 0; existing: 15; current total: 15
+
+python manage.py check:
+System check identified no issues (0 silenced).
+
+python manage.py makemigrations --check --dry-run:
+No changes detected
+
+python manage.py showmigrations devices:
+devices
+ [X] 0001_initial
+
+python manage.py test:
+Found 21 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.236s
+
+OK
+Destroying test database for alias 'default'...
